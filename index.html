@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#070b14">
+    <title>Chai After Rain | ASCII Study 01</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        background: #070b14;
+        font-family: Consolas, "Courier New", monospace;
+      }
+
+      * { box-sizing: border-box; }
+
+      html, body {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        overflow: hidden;
+        background: #070b14;
+      }
+
+      .stage {
+        position: relative;
+        width: 100vw;
+        height: 100dvh;
+        min-height: 480px;
+        isolation: isolate;
+        overflow: hidden;
+        background: #070b14;
+      }
+
+      .rain {
+        position: absolute;
+        inset: 0;
+        display: block;
+        width: 100%;
+        height: 100%;
+        opacity: .96;
+      }
+
+      .rain canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+
+      .steam-cup {
+        position: absolute;
+        z-index: 2;
+        top: 54%;
+        left: 50%;
+        display: block;
+        width: max-content;
+        max-width: 94vw;
+        transform: translate(-50%, -50%);
+        color: #ffd27c;
+        font-size: clamp(8px, 1.12vw, 14px);
+        line-height: 1.16;
+        letter-spacing: 0;
+        white-space: pre;
+        text-shadow: 0 0 5px rgb(255 188 86 / 32%), 0 0 18px rgb(255 138 53 / 22%);
+        filter: drop-shadow(1px 0 rgb(72 203 255 / 22%)) drop-shadow(-1px 0 rgb(255 122 62 / 18%));
+      }
+
+      .scanlines {
+        position: absolute;
+        z-index: 3;
+        inset: 0;
+        pointer-events: none;
+        opacity: .16;
+        background: repeating-linear-gradient(to bottom, transparent 0 3px, rgb(1 4 12 / 42%) 4px 5px);
+      }
+
+      .edge-falloff {
+        position: absolute;
+        z-index: 1;
+        inset: 0;
+        pointer-events: none;
+        background: radial-gradient(ellipse at 50% 54%, transparent 40%, rgb(3 5 13 / 52%) 100%);
+      }
+
+      @media (max-width: 700px) {
+        .steam-cup {
+          top: 55%;
+          font-size: clamp(7px, 1.75vw, 12px);
+          line-height: 1.15;
+        }
+      }
+    </style>
+    <script type="module" src="https://ascii.rest/ascii.js"></script>
+  </head>
+  <body>
+    <main class="stage" aria-label="Animated ASCII art of a cup of chai in a rainy city">
+      <ascii-art class="rain" piece="tokyo-rain" fps="15" label="A neon city in the rain"></ascii-art>
+      <ascii-art class="steam-cup" piece="coffee" fps="20" label="Steam curling from a cup"></ascii-art>
+      <div class="edge-falloff" aria-hidden="true"></div>
+      <div class="scanlines" aria-hidden="true"></div>
+    </main>
+  </body>
+</html>
